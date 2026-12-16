@@ -40,30 +40,8 @@ RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/r
 RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list,DIRECT
 RULE-SET,https://raw.githubusercontent.com/LingJingMaster/Shadowrocket-Rules/main/ApplePush.list,DIRECT
 
-# Subscription · 订阅域名
-# InfiniPort
-DOMAIN,k7tup1xirt4x.w7yxefcx0i11.click,DIRECT
-
-# BigME · 大米
-DOMAIN,api0.bigmelook.com,DIRECT
-
-# Nexitally · 奶昔
-DOMAIN,cdn.primehelix.co,DIRECT
-
-# Toconect
-DOMAIN,toconect.com,DIRECT
-
-# 良心云
-DOMAIN,liangxin.xyz,DIRECT
-
-# 吹雪云
+# Subscription · 吹雪云
 DOMAIN,xn--9kqs1lo79d.cc,DIRECT
-
-# Cloudflare Sub-Store
-DOMAIN,sub-store-cloudflare.zhaohandeng251.workers.dev,其他,force-remote-dns
-
-# Surge Sub-Store
-DOMAIN,sub-store.vercel.app,其他,force-remote-dns
 
 # Speed Test · 网络测速
 DOMAIN-SUFFIX,ippure.com,其他,force-remote-dns
