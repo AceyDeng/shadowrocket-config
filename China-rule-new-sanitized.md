@@ -1,17 +1,26 @@
 [General]
+# LAN and local bypasses
 bypass-system = true
-skip-proxy = 192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,localhost,*.local
-tun-excluded-routes = 10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, 255.255.255.255/32, 239.255.255.250/32
-dns-server = 119.29.29.29,114.114.114.114,223.5.5.5,system
-fallback-dns-server = system
+skip-proxy = 127.0.0.0/8,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,162.14.0.0/16,211.99.96.0/19,162.159.192.0/24,162.159.193.0/24,162.159.195.0/24,fc00::/7,fe80::/10,localhost,*.local,captive.apple.com,passenger.t3go.cn,*.ccb.com,wxh.wo.cn,*.abcchina.com,*.abcchina.com.cn
+tun-excluded-routes = 10.0.0.0/8,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.168.0.0/16,224.0.0.0/4,255.255.255.255/32
+
+# IPv6
 ipv6 = false
 prefer-ipv6 = false
+
+# Public DoH: Alibaba, 360 and Tencent
+dns-server = https://dns.alidns.com/dns-query,https://doh.360.cn/dns-query,https://doh.pub/dns-query
+fallback-dns-server = https://doh.pub/dns-query
 dns-fallback-system = false
 dns-direct-system = false
-icmp-auto-reply = true
-always-reject-url-rewrite = false
-private-ip-answer = false
-hijack-dns = 8.8.8.8:53,8.8.4.4:53,1.1.1.1:53,1.0.0.1:53,9.9.9.9:53,208.67.222.222:53,208.67.220.220:53,223.5.5.5:53,223.6.6.6:53,119.29.29.29:53,114.114.114.114:53
+hijack-dns = 8.8.8.8:53,8.8.4.4:53,1.1.1.1:53,1.0.0.1:53,223.5.5.5:53,119.29.29.29:53
+
+# Real IP exceptions for games, STUN and local IP aliases
+always-real-ip = *.msftncsi.com,*.msftconnecttest.com,*.srv.nintendo.net,*.stun.playstation.net,xbox.*.microsoft.com,*.xboxlive.com,*.battlenet.com.cn,*.battlenet.com,*.blzstatic.cn,*.battle.net,*.turn.twilio.com,*.stun.twilio.com,stun.syncthing.net,stun.*,127.*.*.*.sslip.io,127-*-*-*.sslip.io,*.127.*.*.*.sslip.io,*-127-*-*-*.sslip.io,127.*.*.*.nip.io,127-*-*-*.nip.io,*.127.*.*.*.nip.io,*-127-*-*-*.nip.io
+
+# Do not fall back to direct if the selected node does not support UDP
+udp-policy-not-supported-behaviour = REJECT
+
 [Proxy Group]
 苹果智能 = select,🇯🇵JP
 加密货币 = select,🇯🇵JP
