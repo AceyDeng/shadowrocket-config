@@ -32,7 +32,7 @@ TikTok = select,🇯🇵JP,🇨🇳TW,🇸🇬SG,🇺🇸US
 漏网之鱼 = select,🇭🇰HK,🇯🇵JP,🇨🇳TW,🇸🇬SG,🇺🇸US,DIRECT
 🇺🇸US = url-test,interval=300,tolerance=100,timeout=5,url=http://www.gstatic.com/generate_204,policy-regex-filter=🇺🇸|US|USA|America|america|United States|美国|凤凰城|洛杉矶|西雅图|芝加哥|纽约|沪美|美
 🇯🇵JP = url-test,policy-select-name=🇯🇵 JAPAN 11,interval=300,tolerance=100,timeout=5,url=http://www.gstatic.com/generate_204,policy-regex-filter=🇯🇵|JP|Japan|japan|Tokyo|tokyo|日本|东京|大阪
-🇨🇳TW = url-test,policy-select-name=🇨🇳 TAIWAN 03,interval=300,tolerance=100,timeout=5,url=http://www.gstatic.com/generate_204,policy-regex-filter=🇨🇳(?=[^A-Za-z0-9]*(?:TW|TWN|Taiwan|Taipei|taiwan|台湾|台灣|台北|台中|新北|彰化))|TW|TWN|Taiwan|Taipei|taiwan|台湾|台灣|台北|台中|新北|彰化
+🇨🇳TW = url-test,policy-select-name=🇨🇳 TAIWAN 03,interval=300,tolerance=100,timeout=5,url=http://www.gstatic.com/generate_204,policy-regex-filter=🇨🇳(?=[^A-Za-z0-9]*(?:TW|TWN|Taiwan|Taipei|TAIWAN|TAIPEI|taiwan|台湾|台灣|台北|台中|新北|彰化))|TW|TWN|Taiwan|Taipei|TAIWAN|TAIPEI|taiwan|台湾|台灣|台北|台中|新北|彰化
 🇭🇰HK = url-test,policy-select-name=🇭🇰 HONG KONG 19,interval=300,tolerance=100,timeout=5,url=http://www.gstatic.com/generate_204,policy-regex-filter=🇭🇰|HK|Hong|hong|香港|深港|沪港|京港|港
 🇸🇬SG = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=0,timeout=5,select=0,policy-regex-filter=🇸🇬|SG|Sing|sing|新加坡|狮城|沪新|京新|深新|杭新|广新
 
