@@ -1,5 +1,10 @@
+# Acey · Shadowrocket 公开版（审阅草稿）
+# 2026-12-24 | 基于 Surge Test.conf 的业务分流
+# 用户自行导入自己的订阅；无私人节点、订阅、证书或远程 API。
+# 部分跨客户端语法和空地区组需要实际导入验证。
+
 [General]
-# LAN and local bypasses
+# 局域网与系统代理例外
 bypass-system = true
 skip-proxy = 127.0.0.0/8,192.168.0.0/16,10.0.0.0/8,172.16.0.0/12,162.14.0.0/16,211.99.96.0/19,162.159.192.0/24,162.159.193.0/24,162.159.195.0/24,fc00::/7,fe80::/10,localhost,*.local,captive.apple.com,passenger.t3go.cn,*.ccb.com,wxh.wo.cn,*.abcchina.com,*.abcchina.com.cn
 tun-excluded-routes = 10.0.0.0/8,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.168.0.0/16,224.0.0.0/4,255.255.255.255/32
@@ -8,203 +13,168 @@ tun-excluded-routes = 10.0.0.0/8,127.0.0.0/8,169.254.0.0/16,172.16.0.0/12,192.16
 ipv6 = false
 prefer-ipv6 = false
 
-# Public DoH: Alibaba, 360 and Tencent
+# 公共 DoH · 阿里 / 360 / 腾讯
 dns-server = https://dns.alidns.com/dns-query,https://doh.360.cn/dns-query,https://doh.pub/dns-query
 fallback-dns-server = https://doh.pub/dns-query
 dns-fallback-system = false
 dns-direct-system = false
 hijack-dns = 8.8.8.8:53,8.8.4.4:53,1.1.1.1:53,1.0.0.1:53,223.5.5.5:53,119.29.29.29:53
 
-# Real IP exceptions for games, STUN and local IP aliases
+# 游戏、STUN 与本地真实 IP
 always-real-ip = *.msftncsi.com,*.msftconnecttest.com,*.srv.nintendo.net,*.stun.playstation.net,xbox.*.microsoft.com,*.xboxlive.com,*.battlenet.com.cn,*.battlenet.com,*.blzstatic.cn,*.battle.net,*.turn.twilio.com,*.stun.twilio.com,stun.syncthing.net,stun.*,127.*.*.*.sslip.io,127-*-*-*.sslip.io,*.127.*.*.*.sslip.io,*-127-*-*-*.sslip.io,127.*.*.*.nip.io,127-*-*-*.nip.io,*.127.*.*.*.nip.io,*-127-*-*-*.nip.io
 
-# Do not fall back to direct if the selected node does not support UDP
+# UDP 不支持时拒绝，避免回退直连
 udp-policy-not-supported-behaviour = REJECT
 
 [Proxy Group]
-加密货币 = select,🇯🇵JP,🇭🇰HK,🇨🇳TW,🇸🇬SG,🇺🇸US
-影音平台 = select,🇭🇰HK,🇯🇵JP,🇨🇳TW,🇸🇬SG,🇺🇸US
-AI = select,🇯🇵JP,🇨🇳TW,🇸🇬SG,🇺🇸US
-TikTok = select,🇯🇵JP,🇨🇳TW,🇸🇬SG,🇺🇸US
-社交媒体 = select,🇭🇰HK,🇯🇵JP,🇨🇳TW,🇸🇬SG,🇺🇸US
-谷歌 = select,🇭🇰HK,🇯🇵JP,🇨🇳TW,🇸🇬SG,🇺🇸US
-其他 = select,🇭🇰HK,🇯🇵JP,🇨🇳TW,🇸🇬SG,🇺🇸US
-漏网之鱼 = select,🇭🇰HK,🇯🇵JP,🇨🇳TW,🇸🇬SG,🇺🇸US,DIRECT
-🇺🇸US = url-test,interval=300,tolerance=100,timeout=5,url=http://www.gstatic.com/generate_204,policy-regex-filter=🇺🇸|US|USA|America|america|United States|美国|凤凰城|洛杉矶|西雅图|芝加哥|纽约|沪美|美
-🇯🇵JP = url-test,policy-select-name=🇯🇵 JAPAN 11,interval=300,tolerance=100,timeout=5,url=http://www.gstatic.com/generate_204,policy-regex-filter=🇯🇵|JP|Japan|japan|Tokyo|tokyo|日本|东京|大阪
-🇨🇳TW = url-test,policy-select-name=🇨🇳 TAIWAN 03,interval=300,tolerance=100,timeout=5,url=http://www.gstatic.com/generate_204,policy-regex-filter=🇨🇳(?=[^A-Za-z0-9]*(?:TW|TWN|Taiwan|Taipei|TAIWAN|TAIPEI|taiwan|台湾|台灣|台北|台中|新北|彰化))|TW|TWN|Taiwan|Taipei|TAIWAN|TAIPEI|taiwan|台湾|台灣|台北|台中|新北|彰化
-🇭🇰HK = url-test,policy-select-name=🇭🇰 HONG KONG 19,interval=300,tolerance=100,timeout=5,url=http://www.gstatic.com/generate_204,policy-regex-filter=🇭🇰|HK|Hong|hong|香港|深港|沪港|京港|港
-🇸🇬SG = url-test,url=http://www.gstatic.com/generate_204,interval=600,tolerance=0,timeout=5,select=0,policy-regex-filter=🇸🇬|SG|Sing|sing|新加坡|狮城|沪新|京新|深新|杭新|广新
+# 全部节点：手动选择自己的订阅节点
+All = select,PROXY,policy-regex-filter=.+
 
-[Rule]
-# System · 系统与局域网
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/BlockHttpDNS/BlockHttpDNS.list,REJECT
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Lan/Lan.list,DIRECT
-RULE-SET,https://raw.githubusercontent.com/LingJingMaster/Shadowrocket-Rules/main/ApplePush.list,DIRECT
+# Apple Intelligence
+Siri AI = select,Japan,Singapore,United States,Hong Kong,Taiwan,DIRECT,All
 
-# Subscription · 吹雪云
-DOMAIN,xn--9kqs1lo79d.cc,DIRECT
+# TikTok 独立分流
+TikTok = select,Japan,Taiwan,Singapore,United States,Hong Kong,DIRECT,All
 
-# Speed Test · 网络测速
-DOMAIN-SUFFIX,ippure.com,其他,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/AceyDeng/Acey-s-/main/Speedtest.list,其他,force-remote-dns
+# 通用 AI
+AI = select,Japan,Hong Kong,Taiwan,United States,Singapore,DIRECT,All
 
-# X & Grok
-RULE-SET,https://raw.githubusercontent.com/AceyDeng/Acey-s-/main/Grok_Intelligence.list,AI,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Twitter/Twitter.list,社交媒体,force-remote-dns
+# Apple 服务
+Apple = select,DIRECT,Hong Kong,Taiwan,Japan,United States,Singapore,All
 
-# Telecom & Payment · 通信与支付
-RULE-SET,https://raw.githubusercontent.com/AceyDeng/Acey-s-/main/Tello.list,其他,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/PayPal/PayPal.list,🇺🇸US,force-remote-dns
+# 微软服务
+Microsoft = select,Hong Kong,Japan,Taiwan,Singapore,United States,DIRECT,All
 
-# Amazon · 海外购物
-# Amazon Shopping · 亚马逊购物
-DOMAIN-SUFFIX,amazon.com,其他,force-remote-dns
-DOMAIN-SUFFIX,amazon.co.jp,其他,force-remote-dns
-DOMAIN-SUFFIX,amazon.co.uk,其他,force-remote-dns
-DOMAIN-SUFFIX,amazon.de,其他,force-remote-dns
-DOMAIN-SUFFIX,amazon.sg,其他,force-remote-dns
-DOMAIN-SUFFIX,amazon.com.au,其他,force-remote-dns
-DOMAIN-SUFFIX,amazon.ca,其他,force-remote-dns
+# Telegram
+Telegram = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT,All
 
-# Amazon Images · 商品图片
-DOMAIN-SUFFIX,amazonimages.com,其他,force-remote-dns
-DOMAIN-SUFFIX,media-amazon.com,其他,force-remote-dns
-DOMAIN-SUFFIX,images-amazon.com,其他,force-remote-dns
-DOMAIN-SUFFIX,ssl-images-amazon.com,其他,force-remote-dns
+# 游戏服务
+Game = select,Hong Kong,Japan,Taiwan,Singapore,United States,South Korea,DIRECT,All
 
-# Amazon Payment & Links
-DOMAIN-SUFFIX,amazonpay.com,其他,force-remote-dns
-DOMAIN-SUFFIX,amzn.to,其他,force-remote-dns
-DOMAIN-SUFFIX,amzn.com,其他,force-remote-dns
+# Tello 通信
+Tello = select,DIRECT,United States
 
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Spotify/Spotify.list,影音平台,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/AceyDeng/Acey-s-/main/ctm-clubsim.list,其他,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/AceyDeng/Acey-s-/main/octopus-hk.list,其他,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/AceyDeng/Acey-s-/main/HK_Banks.list,DIRECT
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Cryptocurrency/Cryptocurrency.list,加密货币,force-remote-dns
+# PayPal
+PayPal = select,United States,Hong Kong,Taiwan,Japan,Singapore,DIRECT,All
 
-# 淘宝 / 饿了么 · 直连
-DOMAIN-SUFFIX,ele.me,DIRECT
-DOMAIN-SUFFIX,taobao.com,DIRECT
-DOMAIN-SUFFIX,tmall.com,DIRECT
-DOMAIN-SUFFIX,alicdn.com,DIRECT
-DOMAIN-SUFFIX,taobaocdn.com,DIRECT
-DOMAIN-SUFFIX,alipay.com,DIRECT
-DOMAIN-SUFFIX,alipayobjects.com,DIRECT
-DOMAIN-SUFFIX,alibaba.com,DIRECT
-DOMAIN-SUFFIX,aliyun.com,DIRECT
-DOMAIN-SUFFIX,mmstat.com,DIRECT
-DOMAIN-SUFFIX,tb.cn,DIRECT
+# YouTube
+YouTube = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT,All
 
-# Mobile Games · 手游
-RULE-SET,https://raw.githubusercontent.com/AceyDeng/Acey-s-/main/HPJY.list,DIRECT
-RULE-SET,https://raw.githubusercontent.com/AceyDeng/Acey-s-/main/PUBG.list,其他,force-remote-dns
+# Netflix
+Netflix = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT,All
 
-# Social & Meta · 社交
-# 抖音媒体 · 直连
-DOMAIN-SUFFIX,douyincdn.com,DIRECT
-DOMAIN-SUFFIX,douyinliving.com,DIRECT
-DOMAIN-SUFFIX,douyinvod.com,DIRECT
-DOMAIN-SUFFIX,douyinpic.com,DIRECT
-DOMAIN,v9-awememusicpgc.amemv.com,DIRECT
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/TikTok/TikTok.list,TikTok,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Line/Line.list,社交媒体,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Instagram/Instagram.list,社交媒体,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Threads/Threads.list,社交媒体,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Whatsapp/Whatsapp.list,社交媒体,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/VPSDance/ai-proxy-rules/main/rules/surge/meta-ai.list,社交媒体,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Facebook/Facebook.list,社交媒体,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Discord/Discord.list,其他,force-remote-dns
+# Disney
+Disney = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT,All
 
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Telegram/Telegram.list,其他,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Reddit/Reddit.list,其他,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Pinterest/Pinterest.list,其他,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Snap/Snap.list,其他,force-remote-dns
+# 哔哩哔哩
+Bilibili = select,Hong Kong,Taiwan,DIRECT,Japan,United States,Singapore,All
 
-# Development · 开发服务
-RULE-SET,https://raw.githubusercontent.com/AceyDeng/Acey-s-/main/yahoo.list,其他,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/GitHub/GitHub.list,其他,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/GitLab/GitLab.list,其他,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Atlassian/Atlassian.list,其他,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/AOL/AOL.list,其他,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Wikipedia/Wikipedia.list,其他,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Twitch/Twitch.list,其他,force-remote-dns
+# 国内影音
+China Media = select,Hong Kong,Taiwan,Singapore,DIRECT,Japan,United States,All
 
-# AI · 人工智能
-# Grok Bot · Cursor
-DOMAIN-SUFFIX,cursor-cdn.com,AI,force-remote-dns
-DOMAIN-SUFFIX,cursor.com,AI,force-remote-dns
-DOMAIN-SUFFIX,cursor.sh,AI,force-remote-dns
-DOMAIN-SUFFIX,cursorapi.com,AI,force-remote-dns
-DOMAIN-SUFFIX,cursorvm.com,AI,force-remote-dns
-
-# Claude · 补充域名
-DOMAIN-SUFFIX,claude.com,AI,force-remote-dns
-DOMAIN-SUFFIX,claudeusercontent.com,AI,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Claude/Claude.list,AI,force-remote-dns
-
-# Google AI · 补充域名
-DOMAIN,aistudio.google.com,谷歌,force-remote-dns
-DOMAIN,notebooklm.google.com,谷歌,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Gemini/Gemini.list,谷歌,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/AceyDeng/Acey-s-/main/Gamma.list,谷歌,force-remote-dns
-
-# OpenAI · 补充域名
-DOMAIN-SUFFIX,oaistatsig.com,AI,force-remote-dns
-DOMAIN,cdn.openaimerge.com,AI,force-remote-dns
-DOMAIN,cdn.workos.com,AI,force-remote-dns
-DOMAIN,forwarder.workos.com,AI,force-remote-dns
-DOMAIN,setup.workos.com,AI,force-remote-dns
-DOMAIN,images.workoscdn.com,AI,force-remote-dns
-DOMAIN,workos.imgix.net,AI,force-remote-dns
-DOMAIN,challenges.cloudflare.com,AI,force-remote-dns
-DOMAIN,rum.browser-intake-datadoghq.com,AI,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/OpenAI/OpenAI.list,AI,force-remote-dns
-
-RULE-SET,https://raw.githubusercontent.com/AceyDeng/Acey-s-/main/Perplexity.list,AI,force-remote-dns
-
-# Games · 游戏服务
-RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Game.list,其他,force-remote-dns
-
-# Media · 流媒体
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/YouTube/YouTube.list,影音平台,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Disney.list,影音平台,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/BiliBili.list,DIRECT
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Netflix/Netflix.list,影音平台,force-remote-dns
-RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/ChinaMedia.list,DIRECT
-
-# Global Media · 全球媒体
-RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/GlobalMedia.list,影音平台,force-remote-dns
+# 全球影音
+Global Media = select,Hong Kong,Japan,Taiwan,Singapore,United States,DIRECT,All
 
 # Google
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Google/Google.list,谷歌,force-remote-dns
+Google = select,Hong Kong,Japan,Taiwan,Singapore,United States,DIRECT,All
 
-# Apple
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Apple/Apple.list,DIRECT
-DOMAIN-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Apple/Apple_Domain.list,DIRECT
+# 海外服务
+Global Proxy = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT,All
 
-# Microsoft
-RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Microsoft.list,其他,force-remote-dns
+# 未匹配流量（不设直连）
+Final = select,Hong Kong,Japan,Taiwan,Singapore,United States,All
 
-# Routing · 国内与海外
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/ChinaMax/ChinaMax.list,DIRECT
-DOMAIN-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/ChinaMax/ChinaMax_Domain.list,DIRECT
-RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Global/Global.list,其他,force-remote-dns
-DOMAIN-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/Global/Global_Domain.list,其他,force-remote-dns
+# Hong Kong · 匹配朋友订阅对应地区并测速
+Hong Kong = url-test,interval=300,tolerance=100,timeout=5,url=http://www.gstatic.com/generate_204,policy-regex-filter=(?i)🇭🇰|香港|hong\s*kong|(?:^|[^a-z])HK(?:[^a-z]|$)
 
-# GeoIP
-GEOIP,CN,DIRECT,no-resolve
+# Japan · 匹配朋友订阅对应地区并测速
+Japan = url-test,interval=300,tolerance=100,timeout=5,url=http://www.gstatic.com/generate_204,policy-regex-filter=(?i)🇯🇵|日本|东京|東京|大阪|japan|tokyo|osaka|(?:^|[^a-z])JP(?:[^a-z]|$)
 
-# Final · 最终规则
-FINAL,漏网之鱼,force-remote-dns
+# Taiwan · 匹配朋友订阅对应地区并测速
+Taiwan = url-test,interval=300,tolerance=100,timeout=5,url=http://www.gstatic.com/generate_204,policy-regex-filter=(?i)🇹🇼|台湾|台灣|臺灣|台北|臺北|taiwan|taipei|(?:^|[^a-z])TW(?:[^a-z]|$)
 
-[Host]
-*.in-addr.arpa = server:system
-*.ip6.arpa = server:system
-*.local = server:system
-localhost = 127.0.0.1
+# Singapore · 匹配朋友订阅对应地区并测速
+Singapore = url-test,interval=300,tolerance=100,timeout=5,url=http://www.gstatic.com/generate_204,policy-regex-filter=(?i)🇸🇬|新加坡|狮城|獅城|singapore|(?:^|[^a-z])SG(?:[^a-z]|$)
+
+# United States · 匹配朋友订阅对应地区并测速
+United States = url-test,interval=300,tolerance=100,timeout=5,url=http://www.gstatic.com/generate_204,policy-regex-filter=(?i)🇺🇸|美国|美國|洛杉矶|洛杉磯|纽约|紐約|西雅图|西雅圖|united\s*states|america|(?:^|[^a-z])USA?(?:[^a-z]|$)
+
+# South Korea · 匹配朋友订阅对应地区并测速
+South Korea = url-test,interval=300,tolerance=100,timeout=5,url=http://www.gstatic.com/generate_204,policy-regex-filter=(?i)🇰🇷|韩国|韓國|首尔|首爾|korea|seoul|(?:^|[^a-z])KR(?:[^a-z]|$)
+
+[Rule]
+# 拦截 HTTPDNS
+RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Shadowrocket/BlockHttpDNS/BlockHttpDNS.list,REJECT
+
+# 香港银行直连，排除 sc.com 与 zainvest.group（逻辑规则待实机确认）
+AND,((RULE-SET,https://raw.githubusercontent.com/EpochTX/EpochTX/716cc576706a50772932c8a8e8b5241acdced4d7/rules/HKBank/HKBank.list),(NOT,((DOMAIN-SUFFIX,sc.com))),(NOT,((DOMAIN-SUFFIX,zainvest.group)))),DIRECT
+
+# Tello 通信
+RULE-SET,https://raw.githubusercontent.com/AceyDeng/Acey-s-/main/Tello.list,Tello
+
+# Apple Intelligence 优先匹配
+RULE-SET,https://raw.githubusercontent.com/AceyDeng/Acey-s-/main/SiriAI.list,Siri AI,force-remote-dns
+
+# TikTok
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/TikTok.list,TikTok,force-remote-dns
+
+# 通用 AI
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/AIGC.list,AI,force-remote-dns
+
+# 苹果服务
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Apple.list,Apple
+
+# Netflix（优先于 Microsoft）
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Netflix.list,Netflix,force-remote-dns
+
+# 微软服务
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Microsoft.list,Microsoft,force-remote-dns
+
+# Telegram
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Telegram.list,Telegram,force-remote-dns
+
+# 游戏服务
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Game.list,Game,force-remote-dns
+
+# PayPal
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/PayPal.list,PayPal,force-remote-dns
+
+# YouTube
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/YouTube.list,YouTube,force-remote-dns
+
+# Disney
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Disney.list,Disney,force-remote-dns
+
+# 哔哩哔哩
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/BiliBili.list,Bilibili
+
+# 国内影音
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/ChinaMedia.list,China Media
+
+# 全球影音
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/GlobalMedia.list,Global Media,force-remote-dns
+
+# Google
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Google.list,Google,force-remote-dns
+
+# 海外服务
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Proxy.list,Global Proxy,force-remote-dns
+
+# 国内域名
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/China.list,DIRECT
+
+# 局域网直连
+RULE-SET,LAN,DIRECT
+
+# 国内 IP 直连
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/ChinaCIDR.list,DIRECT
+
+# 未命中规则
+FINAL,Final,force-remote-dns
 
 [URL Rewrite]
-'^https?://(www.)?g.cn' 'https://www.google.com' 302
-'^https?://(www.)?google.cn' 'https://www.google.com' 302
+# Google 中国域名跳转
+'^https?://(?:www\.)?g\.cn(?=[:/?#]|$)' 'https://www.google.com' 302
+
+# Google 中国域名跳转
+'^https?://(?:www\.)?google\.cn(?=[:/?#]|$)' 'https://www.google.com' 302
