@@ -51,9 +51,6 @@ Telegram = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT,All
 # 游戏服务
 Game = select,Hong Kong,Japan,Taiwan,Singapore,United States,South Korea,DIRECT,All
 
-# Tello 通信
-Tello = select,DIRECT,United States
-
 # PayPal
 PayPal = select,United States,Hong Kong,Taiwan,Japan,Singapore,DIRECT,All
 
@@ -102,9 +99,6 @@ RULE-SET,https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/r
 
 # 香港银行直连，排除 sc.com 与 zainvest.group（逻辑规则待实机确认）
 AND,((RULE-SET,https://raw.githubusercontent.com/EpochTX/EpochTX/716cc576706a50772932c8a8e8b5241acdced4d7/rules/HKBank/HKBank.list),(NOT,((DOMAIN-SUFFIX,sc.com))),(NOT,((DOMAIN-SUFFIX,zainvest.group)))),DIRECT
-
-# Tello 通信
-RULE-SET,https://raw.githubusercontent.com/AceyDeng/Acey-s-/main/Tello.list,Tello
 
 # Apple Intelligence 优先匹配
 RULE-SET,https://raw.githubusercontent.com/AceyDeng/Acey-s-/main/SiriAI.list,Siri AI,force-remote-dns
