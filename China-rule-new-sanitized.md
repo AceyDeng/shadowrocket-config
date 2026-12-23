@@ -27,53 +27,50 @@ always-real-ip = *.msftncsi.com,*.msftconnecttest.com,*.srv.nintendo.net,*.stun.
 udp-policy-not-supported-behaviour = REJECT
 
 [Proxy Group]
-# 全部节点：手动选择自己的订阅节点
-All = select,PROXY,policy-regex-filter=.+
-
 # Apple Intelligence
-Siri AI = select,Japan,Singapore,United States,Hong Kong,Taiwan,DIRECT,All
+Siri AI = select,Japan,Singapore,United States,Hong Kong,Taiwan,DIRECT
 
 # TikTok 独立分流
-TikTok = select,Japan,Taiwan,Singapore,United States,Hong Kong,DIRECT,All
+TikTok = select,Japan,Taiwan,Singapore,United States,Hong Kong,DIRECT
 
 # 通用 AI
-AI = select,Japan,Hong Kong,Taiwan,United States,Singapore,DIRECT,All
+AI = select,Japan,Hong Kong,Taiwan,United States,Singapore,DIRECT
 
 # Apple 服务
-Apple = select,DIRECT,Hong Kong,Taiwan,Japan,United States,Singapore,All
+Apple = select,DIRECT,Hong Kong,Taiwan,Japan,United States,Singapore
 
 # 微软服务
-Microsoft = select,Hong Kong,Japan,Taiwan,Singapore,United States,DIRECT,All
+Microsoft = select,Hong Kong,Japan,Taiwan,Singapore,United States,DIRECT
 
 # Telegram
-Telegram = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT,All
+Telegram = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT
 
 # 游戏服务
-Game = select,Hong Kong,Japan,Taiwan,Singapore,United States,South Korea,DIRECT,All
+Game = select,Hong Kong,Japan,Taiwan,Singapore,United States,South Korea,DIRECT
 
 # PayPal
-PayPal = select,United States,Hong Kong,Taiwan,Japan,Singapore,DIRECT,All
+PayPal = select,United States,Hong Kong,Taiwan,Japan,Singapore,DIRECT
 
 # YouTube
-YouTube = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT,All
+YouTube = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT
 
 # Netflix
-Netflix = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT,All
+Netflix = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT
 
 # Disney
-Disney = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT,All
+Disney = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT
 
 # 全球影音
-Global Media = select,Hong Kong,Japan,Taiwan,Singapore,United States,DIRECT,All
+Global Media = select,Hong Kong,Japan,Taiwan,Singapore,United States,DIRECT
 
 # Google
-Google = select,Hong Kong,Japan,Taiwan,Singapore,United States,DIRECT,All
+Google = select,Hong Kong,Japan,Taiwan,Singapore,United States,DIRECT
 
 # 海外服务
-Global Proxy = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT,All
+Global Proxy = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT
 
 # 未匹配流量（不设直连）
-Final = select,Hong Kong,Japan,Taiwan,Singapore,United States,All
+Final = select,Hong Kong,Japan,Taiwan,Singapore,United States
 
 # Hong Kong · 匹配朋友订阅对应地区并测速
 Hong Kong = url-test,interval=300,tolerance=100,timeout=5,url=http://www.gstatic.com/generate_204,policy-regex-filter=(?i)🇭🇰|香港|hong\s*kong|(?:^|[^a-z])HK(?:[^a-z]|$)
