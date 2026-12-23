@@ -66,12 +66,6 @@ Netflix = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT,All
 # Disney
 Disney = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT,All
 
-# 哔哩哔哩
-Bilibili = select,Hong Kong,Taiwan,DIRECT,Japan,United States,Singapore,All
-
-# 国内影音
-China Media = select,Hong Kong,Taiwan,Singapore,DIRECT,Japan,United States,All
-
 # 全球影音
 Global Media = select,Hong Kong,Japan,Taiwan,Singapore,United States,DIRECT,All
 
@@ -146,10 +140,10 @@ RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/YouTub
 RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Disney.list,Disney,force-remote-dns
 
 # 哔哩哔哩
-RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/BiliBili.list,Bilibili
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/BiliBili.list,DIRECT
 
 # 国内影音
-RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/ChinaMedia.list,China Media
+RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/ChinaMedia.list,DIRECT
 
 # 全球影音
 RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/GlobalMedia.list,Global Media,force-remote-dns
