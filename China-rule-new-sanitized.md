@@ -45,6 +45,9 @@ Microsoft = select,Hong Kong,Japan,Taiwan,Singapore,United States,DIRECT
 # Telegram
 Telegram = select,Hong Kong,Taiwan,Japan,United States,Singapore,DIRECT
 
+# Roblox 独立分流
+Roblox = select,Japan,Singapore,Hong Kong,Taiwan,United States,South Korea,DIRECT
+
 # 游戏服务
 Game = select,Hong Kong,Japan,Taiwan,Singapore,United States,South Korea,DIRECT
 
@@ -117,6 +120,12 @@ RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Micros
 
 # Telegram
 RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Telegram.list,Telegram,force-remote-dns
+
+# Roblox 域名
+RULE-SET,https://raw.githubusercontent.com/SynlenceLab/SynlenceRule/main/Rules/Shadowrocket/Roblox/Roblox.list,Roblox,force-remote-dns
+
+# Roblox 游戏服务器 IP
+IP-ASN,22697,Roblox,no-resolve
 
 # 游戏服务
 RULE-SET,https://raw.githubusercontent.com/Rabbit-Spec/Surge/Master/Rules/Game.list,Game,force-remote-dns
